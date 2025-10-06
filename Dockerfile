@@ -5,7 +5,8 @@ COPY package.json .
 #RUN npm config set registry https://registry.npm.taobao.org/ 
 RUN npm install 
 COPY . .
-RUN node_modules/.bin/bower install --allow-root
+RUN node_modules/.bin/bower install --allow-root \
+ && node_modules/.bin/bower prune --allow-root
 RUN node_modules/.bin/gulp
 
 FROM maven:latest AS boot

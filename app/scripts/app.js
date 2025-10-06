@@ -11,9 +11,6 @@
             as = angular
             .module('exampleApp', [
                 'ngRoute',
-                'ngResource',
-                'ngCookies',
-                'ngSanitize',
                 'ui.bootstrap',
                 'ngMessages',
                 'pascalprecht.translate',

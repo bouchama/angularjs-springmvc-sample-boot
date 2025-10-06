@@ -1,6 +1,10 @@
 server:
     port: 9000
     contextPath: 
+    compression:
+        enabled: true
+        mime-types: text/html,text/xml,text/plain,text/css,application/json,application/javascript,application/xml
+        min-response-size: 1024
 
 spring: 
     profiles:
@@ -34,7 +38,7 @@ spring:
         properties:
             hibernate.cache.use_second_level_cache: true
             hibernate.cache.use_query_cache: false
-            hibernate.generate_statistics: true
+            hibernate.generate_statistics: false
             hibernate.cache.region.factory_class: org.hibernate.cache.ehcache.EhCacheRegionFactory
 
     data:
@@ -46,8 +50,9 @@ spring:
         basename: messages
     resources:
         static-locations: classpath:/static/, file:/static/
+        cache-period: 31536000
 logging.level:
-    org.springframework.web: DEBUG
-    com.verygood.payments.processing.http: DEBUG
+    org.springframework.web: INFO
+    com.verygood.payments.processing.http: INFO
 
     
